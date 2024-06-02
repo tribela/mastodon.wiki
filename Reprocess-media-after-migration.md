@@ -9,7 +9,7 @@ end
 
 # Only process for local media attachments
 # If you set remote media cache, remote media will automatically be processed later
-MediaAttachment.local.reorder(id: :desc).find_each do |ma|
+MediaAttachment.local.find_each(order: :desc) do |ma|
   next if ma.file.exists?(:small)
   ma.file.reprocess!(:small)
 rescue
